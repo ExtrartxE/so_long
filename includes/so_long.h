@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/10/01 15:44:10 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 16:05:42 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 18:16:00 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,6 @@ char	*ft_strdup(const char *s1);
 int		ft_strlen(const char *str);
 char	*ft_strchr(const char *s, int c);
 char	*ft_substr(const char *s, unsigned int start, size_t len);
-char	*ft_strjoin(char *s1, const char *s2);
 
 //initialization.c
 void	ft_initialisation(t_recup *recup);

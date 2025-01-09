@@ -6,109 +6,78 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/09/21 14:56:01 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 16:13:36 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 18:15:54 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
+char	*ft_strdup(const char *s1)
+{
+	int		len;
+	int		i;
+	char	*s2;
+
+	i = 0;
+	len = ft_strlen(s1);
+	s2 = malloc(sizeof(*s2) * (len + 1));
+	if (!s2)
+		return (NULL);
+	while (i < len)
+	{
+		s2[i] = s1[i];
+		i++;
+	}
+	s2[i] = '\0';
+	return (s2);
+}
+
 int	ft_strlen(const char *s)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	while (s[i])
-		++i;
+		i++;
 	return (i);
 }
 
 char	*ft_strchr(const char *s, int c)
 {
-	size_t	i;
+	char	*ptr;
 
-	i = 0;
-	while (s[i])
+	ptr = (char *)s;
+	while (*ptr != c)
 	{
-		if (s[i] == (char)c)
-			return ((char *)(s + i));
-		++i;
+		if (*ptr == '\0')
+			return (NULL);
+		ptr++;
 	}
-	if (s[i] == (char)c)
-		return ((char *)(s + i));
-	return (NULL);
-}
-
-char	*ft_strdup(const char *s1)
-{
-	char	*dst;
-	size_t	i;
-
-	i = ft_strlen(s1);
-	dst = (char *)malloc(sizeof(char) * (i + 1));
-	if (!dst)
-		return (NULL);
-	i = 0;
-	while (s1[i])
-	{
-		dst[i] = s1[i];
-		++i;
-	}
-	dst[i] = '\0';
-	return (dst);
-}
-
-char	*ft_strjoin(char *s1, const char *s2)
-{
-	char	*str;
-	size_t	i;
-	size_t	j;
-
-	if (!s1 || !s2)
-		return (NULL);
-	str = (char *)malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
-	if (!str)
-		return (NULL);
-	i = 0;
-	while (s1[i])
-	{
-		str[i] = s1[i];
-		++i;
-	}
-	j = 0;
-	while (s2[j])
-	{
-		str[i] = s2[j];
-		++j;
-		++i;
-	}
-	free(s1);
-	str[i] = '\0';
-	return (str);
+	return (ptr);
 }
 
 char	*ft_substr(const char *s, unsigned int start, size_t len)
 {
-	char	*substr;
-	size_t	len_s;
-	size_t	i;
+	char			*s2;
+	unsigned int	i;
+	size_t			j;
 
-	if (!s || !len)
-		return (NULL);
-	len_s = ft_strlen(s);
-	if (start >= len_s)
-		len = 0;
-	if (len > len_s - start)
-		len = len_s - start;
-	substr = (char *)malloc(len + 1);
-	if (!substr)
-		return (NULL);
 	i = 0;
-	while (i < len && s[start])
+	j = 0;
+	if (!s)
+		return (NULL);
+	s2 = malloc(sizeof(char) * (len + 1));
+	if (!s2)
+		return (NULL);
+	while (s[i])
 	{
-		substr[i] = s[start];
-		++start;
-		++i;
+		if (i >= start && j < len)
+		{
+			s2[j] = s[i];
+			j++;
+		}
+		i++;
 	}
-	substr[i] = '\0';
-	return (substr);
+	s2[j] = '\0';
+	return (s2);
 }

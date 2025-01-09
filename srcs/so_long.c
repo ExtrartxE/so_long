@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/09/21 12:13:31 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 16:07:54 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 16:32:42 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,11 @@ void	ft_parsing_map(t_recup *recup, char *fichier)
 		str = get_next_line(fd);
 	}
 	if (!recup->map)
+	{
 		ft_error(recup, "Error\nProblem with GNL or empty map\n");
+		close(fd);
+		return;
+	}
 	close(fd);
 	ft_mlx(recup);
 }
@@ -52,6 +56,8 @@ void	parsing(t_recup *recup, char *fichier)
 	char	*str;
 
 	fd = ft_fd(recup, fichier);
+	if (fd == -1)
+		return;
 	str = get_next_line(fd);
 	while (str)
 	{
@@ -60,7 +66,11 @@ void	parsing(t_recup *recup, char *fichier)
 		str = get_next_line(fd);
 	}
 	if (!recup->map)
+	{
 		ft_error(recup, "Error\nProblem with GNL or empty map\n");
+		close(fd);
+		return;
+	}
 	close(fd);
 	ft_parsing_errors(recup);
 	if (recup->sizeline == 0 || recup->nblines == 0)

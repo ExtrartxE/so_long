@@ -6,13 +6,13 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/09/21 14:56:01 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 15:55:29 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 16:13:36 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-size_t	ft_strlen(const char *s)
+int	ft_strlen(const char *s)
 {
 	int	i;
 

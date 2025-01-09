@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/10/01 15:44:10 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 18:16:00 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 18:17:04 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ void	ft_free(t_recup *recup);
 void	ft_free2(t_recup *recup);
 
 //get_next_line.c
-char	*get_next_line(int fd);
+int	get_next_line(int fd, char **line);
 
 //get_next_line_utils.c
 char	*ft_strdup(const char *s1);

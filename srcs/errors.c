@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/09/21 13:16:10 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 15:45:59 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 16:11:54 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,26 +44,7 @@ void	ft_parsing_errors2(t_recup *recup)
 
 void	ft_error(t_recup *recup, char *str)
 {
-	int	i;
-
-	i = 0;
 	write(1, str, ft_strlen(str));
 	ft_free(recup);
 	exit(0);
 }
-/*
-void	ft_error2(t_recup *recup, char *str, char *str2)
-{
-	int	i;
-
-	i = 0;
-	write(1, str, ft_strlen(str));
-	if (str2 != NULL)
-	{
-		free(str2);
-		str2 = NULL;
-	}
-	ft_free(recup);
-	exit(0);
-}
-*/

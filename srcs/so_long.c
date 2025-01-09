@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/09/21 12:13:31 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 16:32:42 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 16:44:19 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,11 @@ void	ft_parsing_map(t_recup *recup, char *fichier)
 	str = get_next_line(fd);
 	while (str)
 	{
-		ft_copy_map(recup, str);
+		if (str[0] != '\0' && str[0] != '\n')
+		{
+			ft_copy_map(recup, str);
+			printf("Ligne ajoutée à la map: %s\n", str);
+		}
 		free(str);
 		str = get_next_line(fd);
 	}
@@ -61,7 +65,11 @@ void	parsing(t_recup *recup, char *fichier)
 	str = get_next_line(fd);
 	while (str)
 	{
-		ft_map(recup, str);
+		if (str[0] != '\0' && str[0] != '\n')
+		{
+			ft_map(recup, str);
+			printf("Ligne traitée: %s\n", str);
+		}
 		free(str);
 		str = get_next_line(fd);
 	}

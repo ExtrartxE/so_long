@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:49:53 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/09 17:50:00 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 18:07:05 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,10 @@ int	ft_fd(t_recup *recup, char *fichier)
 
 	fd = open(fichier, O_DIRECTORY);
 	if (fd != -1)
+	{
+		close(fd);
 		ft_error(recup, "Error\nFile is a directory\n");
+	}
 	fd = open(fichier, O_RDONLY);
 	if (fd == -1)
 		ft_error(recup, "Error\nInvalid file\n");

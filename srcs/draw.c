@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   draw.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: user42 <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 4021/09/27 17:01:31 by user42            #+#    #+#             */
-/*   Updated: 2021/10/03 17:12:04 by user42           ###   ########.fr       */
+/*   Updated: 2025/01/09 15:47:28 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void	draw_sprite(t_recup *recup, int i, int j)
 	k = 0;
 	l = 0;
 	while (k < recup->nbr_coll)
-	{	
+	{
 		if (recup->coord_coll[k].x == j && recup->coord_coll[k].y == i)
 			draw_square(recup, recup->data.coll_img, i * 64, j * 64);
 		k++;

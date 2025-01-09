@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   events.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: user42 <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/10/03 12:05:13 by user42            #+#    #+#             */
-/*   Updated: 2021/10/03 17:15:03 by user42           ###   ########.fr       */
+/*   Updated: 2025/01/09 15:47:51 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	key_press(int keycode, t_recup *recup)
 	{
 		mlx_destroy_window(recup->data.mlx_ptr, recup->data.mlx_win);
 		recup->data.mlx_win = NULL;
-	}	
+	}
 	if (keycode == 119)
 	{
 		recup->up = 1;

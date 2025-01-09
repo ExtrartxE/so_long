@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/09/21 12:13:31 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 15:46:31 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 16:07:54 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,28 +15,20 @@
 void	ft_parsing_map(t_recup *recup, char *fichier)
 {
 	int		fd;
-	int		ret;
 	char	*str;
 
-	ret = 1;
-	str = NULL;
 	fd = open(fichier, O_RDONLY);
 	if (fd == -1)
 		ft_error(recup, "Error\nInvalid file\n");
-	ft_malloc(recup);
-	while (ret != 0)
+	str = get_next_line(fd);
+	while (str)
 	{
-		ret = get_next_line(fd, &str);
-		if (ret == -1)
-			ft_error(recup, "Error\nProblem with GNL\n");
-		if (ret != 0)
-			ft_copy_map(recup, str);
-		if (str)
-		{
-			free(str);
-			str = NULL;
-		}
+		ft_copy_map(recup, str);
+		free(str);
+		str = get_next_line(fd);
 	}
+	if (!recup->map)
+		ft_error(recup, "Error\nProblem with GNL or empty map\n");
 	close(fd);
 	ft_mlx(recup);
 }
@@ -57,21 +49,18 @@ int	ft_fd(t_recup *recup, char *fichier)
 void	parsing(t_recup *recup, char *fichier)
 {
 	int		fd;
-	int		ret;
 	char	*str;
 
-	ret = 1;
-	str = NULL;
 	fd = ft_fd(recup, fichier);
-	while (ret != 0)
+	str = get_next_line(fd);
+	while (str)
 	{
-		ret = get_next_line(fd, &str);
-		if (ret == -1)
-			ft_error(recup, "Error\nProblem with GNL\n");
-		if (ret != 0)
-			ft_map(recup, str);
+		ft_map(recup, str);
 		free(str);
+		str = get_next_line(fd);
 	}
+	if (!recup->map)
+		ft_error(recup, "Error\nProblem with GNL or empty map\n");
 	close(fd);
 	ft_parsing_errors(recup);
 	if (recup->sizeline == 0 || recup->nblines == 0)

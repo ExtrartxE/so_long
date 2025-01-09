@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/10/01 15:44:10 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 15:45:50 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/09 16:05:42 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,36 +61,62 @@ typedef struct s_recup
 	t_data	data;
 }		t_recup;
 
-int		ft_strlen(const char *str);
-char	*ft_strdup(const char *s1);
-char	*ft_strchr(const char *s, int c);
-char	*ft_substr(const char *s, unsigned int start, size_t len);
+//actualization.c
+void	actualization(t_recup *recup);
+
+//draw.c
+int		ft_draw(t_recup *recup);
+
+//errors.c
 void	ft_error(t_recup *recup, char *str);
 void	ft_parsing_errors(t_recup *recup);
 void	ft_parsing_errors2(t_recup *recup);
-void	ft_initialisation(t_recup *recup);
-int		get_next_line(int fd, char **line);
-void	ft_map(t_recup *recup, char *str);
-void	ft_copy_map(t_recup *recup, char *str);
-void	ft_malloc(t_recup *recup);
-int		ft_exit(t_recup *recup, char c, int i, int j);
-int		ft_collectible(t_recup *recup, char c, int i, int j);
-int		ft_surround(t_recup *recup);
-int		ft_first_last_carac(t_recup *recup);
-int		ft_rectangular(t_recup *recup);
-int		ft_emptyline(t_recup *recup);
-void	ft_mlx(t_recup *recup);
-void	ft_mlx_init(t_recup *recup);
-int		ft_draw(t_recup *recup);
-void	mlx_draw_pixel(t_img *mlx_img, int x, int y, int color);
-int		mlx_rgb_to_int(int r, int g, int b);
-int		mlx_get_pixel(t_img *img, int x, int y);
+
+//events.c
 int		key_press(int keycode, t_recup *recup);
 int		key_release(int keycode, t_recup *recup);
 int		destroy_hook(t_recup *recup);
-void	actualization(t_recup *recup);
+
+//free.c
 void	ft_free(t_recup *recup);
 void	ft_free2(t_recup *recup);
+
+//get_next_line.c
+char	*get_next_line(int fd);
+
+//get_next_line_utils.c
+char	*ft_strdup(const char *s1);
+int		ft_strlen(const char *str);
+char	*ft_strchr(const char *s, int c);
+char	*ft_substr(const char *s, unsigned int start, size_t len);
+char	*ft_strjoin(char *s1, const char *s2);
+
+//initialization.c
+void	ft_initialisation(t_recup *recup);
+void	ft_mlx_init(t_recup *recup);
+
+//mlx_draw.c
+void	ft_mlx(t_recup *recup);
+int		mlx_rgb_to_int(int r, int g, int b);
+void	mlx_draw_pixel(t_img *mlx_img, int x, int y, int color);
+int		mlx_get_pixel(t_img *img, int x, int y);
+
+//parsing_map.c
+void	ft_map(t_recup *recup, char *str);
+void	ft_copy_map(t_recup *recup, char *str);
+void	ft_malloc(t_recup *recup);
+
+//parsing_map_2.c
+int		ft_surround(t_recup *recup);
+int		ft_exit(t_recup *recup, char c, int i, int j);
+int		ft_collectible(t_recup *recup, char c, int i, int j);
+
+//parsing_map_3.c
+int		ft_first_last_carac(t_recup *recup);
+int		ft_rectangular(t_recup *recup);
+int		ft_emptyline(t_recup *recup);
+
+//shift.c
 void	shift_up(t_recup *recup, int x, int y);
 void	shift_down(t_recup *recup, int x, int y);
 void	shift_left(t_recup *recup, int x, int y);

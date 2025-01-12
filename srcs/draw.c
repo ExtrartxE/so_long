@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 4021/09/27 17:01:31 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 15:47:28 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/12 13:45:01 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ void	draw_square(t_recup *recup, t_img *img, int x, int y)
 			color = mlx_get_pixel(img, i, j);
 			if (color != mlx_rgb_to_int(255, 255, 255))
 				mlx_draw_pixel(recup->data.window_img, x + i, y + j, color);
+			if (color != 0)
+				    mlx_draw_pixel(recup->data.window_img, x + i, y + j, color);
 			i++;
 		}
 		j++;

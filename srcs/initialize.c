@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/09/21 14:13:23 by user42            #+#    #+#             */
-/*   Updated: 2025/01/09 15:46:18 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/12 13:16:53 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	ft_texture_init(t_recup *recup)
 	ft_texture_load(recup, &recup->data.floor_img, "./img/floor.xpm");
 	ft_texture_load(recup, &recup->data.wall_img, "./img/wall.xpm");
 	ft_texture_load(recup, &recup->data.character_img, "./img/character.xpm");
-	ft_texture_load(recup, &recup->data.coll_img, "./img/donut.xpm");
+	ft_texture_load(recup, &recup->data.coll_img, "./img/collectible.xpm");
 	ft_texture_load(recup, &recup->data.exit_img, "./img/exit.xpm");
 }
 

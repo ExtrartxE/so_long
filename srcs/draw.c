@@ -6,11 +6,21 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 4021/09/27 17:01:31 by user42            #+#    #+#             */
-/*   Updated: 2025/01/12 13:46:13 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/12 13:50:50 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
+
+int	mlx_get_pixel(t_img *img, int x, int y)
+{
+	char	*pixel;
+	int		color;
+
+	pixel = img->addr + (y * img->line_length + x * (img->bits_per_pixel / 8));
+	color = *(int *)pixel;
+	return (color);
+}
 
 void	draw_square(t_recup *recup, t_img *img, int x, int y)
 {
@@ -25,9 +35,7 @@ void	draw_square(t_recup *recup, t_img *img, int x, int y)
 		while (i < 64)
 		{
 			color = mlx_get_pixel(img, i, j);
-			if (color != mlx_rgb_to_int(255, 255, 255))
-				mlx_draw_pixel(recup->data.window_img, x + i, y + j, color);
-			if (color != 0)
+			if (color != 0xFF000000)
 				mlx_draw_pixel(recup->data.window_img, x + i, y + j, color);
 			i++;
 		}

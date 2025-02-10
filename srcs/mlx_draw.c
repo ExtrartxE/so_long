@@ -6,18 +6,18 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/12 17:09:43 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/17 17:17:18 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-int	mlx_get_pixel(t_img *img, int x, int y)
+int	ft_mlx_get_pixel(t_img *img, int x, int y)
 {
 	return (*(int *)(img->data + (x * img->bpp / 8 + y * img->size_line)));
 }
 
-void	mlx_draw_pixel(t_img *img, int x, int y, int color)
+void	ft_mlx_draw_pixel(t_img *img, int x, int y, int color)
 {
 	char	*target;
 
@@ -25,7 +25,7 @@ void	mlx_draw_pixel(t_img *img, int x, int y, int color)
 	*(int *)target = color;
 }
 
-int	mlx_rgb_to_int(int r, int g, int b)
+int	ft_mlx_rgb_to_int(int r, int g, int b)
 {
 	return (r << 16 | g << 8 | b);
 }

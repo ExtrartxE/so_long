@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/12 17:09:13 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/09 15:45:35 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ void	draw_square(t_recup *recup, t_img *img, int x, int y)
 		i = 0;
 		while (i < 64)
 		{
-			color = mlx_get_pixel(img, i, j);
-			if (color != mlx_rgb_to_int(255, 255, 255))
-				mlx_draw_pixel(recup->data.window_img, x + i, y + j, color);
+			color = ft_mlx_get_pixel(img, i, j);
+			if (color != ft_mlx_rgb_to_int(255, 255, 255))
+				ft_mlx_draw_pixel(recup->data.window_img, x + i, y + j, color);
 			i++;
 		}
 		j++;
@@ -52,7 +52,7 @@ void	draw_sprite(t_recup *recup, int i, int j)
 			draw_square(recup, recup->data.exit_img, i * 64, j * 64);
 		l++;
 	}
-	if (recup->coord_depart.x == j && recup->coord_depart.y == i)
+	if (recup->coord_charact.x == j && recup->coord_charact.y == i)
 		draw_square(recup, recup->data.character_img, i * 64, j * 64);
 }
 

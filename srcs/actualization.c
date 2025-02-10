@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/12 17:09:07 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/17 17:24:41 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ void	catch_coll(t_recup *recup)
 	k = 0;
 	while (k < recup->nbr_coll)
 	{
-		if (recup->coord_coll[k].x == recup->coord_depart.x \
-	&& recup->coord_coll[k].y == recup->coord_depart.y)
+		if (recup->coord_coll[k].x == recup->coord_charact.x \
+	&& recup->coord_coll[k].y == recup->coord_charact.y)
 		{
 			recup->coord_coll[k].x = -1;
 			recup->coord_coll[k].y = -1;
@@ -32,7 +32,7 @@ void	catch_coll(t_recup *recup)
 
 void	nbr_moves(t_recup *recup, int x, int y)
 {
-	if (recup->coord_depart.x != x || recup->coord_depart.y != y)
+	if (recup->coord_charact.x != x || recup->coord_charact.y != y)
 	{
 		recup->nbr_move++;
 		printf("%d\n", recup->nbr_move);
@@ -57,8 +57,8 @@ void	actualization(t_recup *recup)
 	int	y;
 	int	k;
 
-	x = recup->coord_depart.x;
-	y = recup->coord_depart.y;
+	x = recup->coord_charact.x;
+	y = recup->coord_charact.y;
 	k = 0;
 	actualization2(recup, x, y);
 	nbr_moves(recup, x, y);
@@ -66,8 +66,8 @@ void	actualization(t_recup *recup)
 	ft_draw(recup);
 	while (k < recup->nbr_exit)
 	{
-		if (recup->coord_exit[k].x == recup->coord_depart.x \
-	&& recup->coord_exit[k].y == recup->coord_depart.y)
+		if (recup->coord_exit[k].x == recup->coord_charact.x \
+	&& recup->coord_exit[k].y == recup->coord_charact.y)
 		{
 			if (recup->nbr_coll == recup->coll_catched)
 			{

@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/12 17:11:03 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/10 12:34:05 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ typedef struct s_data
 typedef struct s_recup
 {
 	char	depart;
-	t_coord	coord_depart;
+	t_coord	coord_charact;
 	char	coll;
 	int		nbr_coll;
 	t_coord	*coord_coll;
@@ -96,9 +96,9 @@ void	ft_mlx_init(t_recup *recup);
 
 //mlx_draw.c
 void	ft_mlx(t_recup *recup);
-int		mlx_rgb_to_int(int r, int g, int b);
-void	mlx_draw_pixel(t_img *mlx_img, int x, int y, int color);
-int		mlx_get_pixel(t_img *img, int x, int y);
+int		ft_mlx_rgb_to_int(int r, int g, int b);
+void	ft_mlx_draw_pixel(t_img *mlx_img, int x, int y, int color);
+int		ft_mlx_get_pixel(t_img *img, int x, int y);
 
 //parsing_map.c
 void	ft_map(t_recup *recup, char *str);
@@ -114,6 +114,10 @@ int		ft_collectible(t_recup *recup, char c, int i, int j);
 int		ft_first_last_carac(t_recup *recup);
 int		ft_rectangular(t_recup *recup);
 int		ft_emptyline(t_recup *recup);
+
+//parsing_map4.c
+int	ft_check_coll_surround(t_recup *recup, int i, int j);
+int	ft_check_coll(t_recup *recup);;
 
 //shift.c
 void	shift_up(t_recup *recup, int x, int y);

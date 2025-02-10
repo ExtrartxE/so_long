@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/12 17:09:47 by paboute          ###   ########.fr       */
+/*   Updated: 2025/01/17 17:24:41 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ int	ft_depart(t_recup *recup, char c, int i, int j)
 			recup->depart = 'B';
 		else
 			recup->depart = c;
-		recup->coord_depart.x = i;
-		recup->coord_depart.y = j;
+		recup->coord_charact.x = i;
+		recup->coord_charact.y = j;
 		return (1);
 	}
 	return (0);

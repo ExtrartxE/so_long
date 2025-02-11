@@ -13,7 +13,8 @@ int is_valid(t_recup *recup, int x, int y)
 {
     if (x < 0 || y < 0 || x >= recup->nblines || y >= recup->line_len)
         return (0);
-    if (recup->map[x][y] != '1' && recup->map[x][y] != 'V')
+    // Autoriser le passage sur les cases '0', 'C', et 'E'
+    if (recup->map[x][y] == '0' || recup->map[x][y] == 'C' || recup->map[x][y] == 'E')
         return (1);
     return (0);
 }

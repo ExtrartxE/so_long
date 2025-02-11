@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/11 17:21:31 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/11 17:27:29 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/11 17:31:07 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int is_valid(t_recup *recup, int x, int y, int **visited)
 {
 	if (x < 0 || y < 0 || x >= recup->nblines || y >= recup->line_len)  // Vérifie les limites
 		return (0);
-	if ((recup->map[x][y] != '1' && !visited[x][y]))  // Vérifie si c'est pas un mur et pas déjà visité
+	if ((recup->map[x][y] == '1' && visited[x][y]))  // Vérifie si c'est pas un mur et pas déjà visité
 		return (1);
 	return (0);
 }
@@ -88,6 +88,11 @@ void bfs(t_recup *recup, int **visited)
 		current = queue[front++];
 		process_neighbors(recup, queue, &rear, current, visited, dx, dy);  // Explore les voisins
 	}
+    if (!visited[exit_x][exit_y])
+    {
+        printf("Erreur: la sortie (%d, %d) n'est pas atteignable !\n", exit_x, exit_y);
+        return (0);
+    }
 }
 
 // Vérifie si tous les collectibles et la sortie sont accessibles

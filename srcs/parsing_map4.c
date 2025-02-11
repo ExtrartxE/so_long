@@ -1,11 +1,9 @@
-#include "so_long.h"
-
 // Vérifie si une case est valide et accessible
-int	is_valid(t_recup *recup, int x, int y, int **visited)
+int is_valid(t_recup *recup, int x, int y, int **visited)
 {
 	if (x < 0 || y < 0 || x >= recup->nblines || y >= recup->line_len)
 		return (0);
-	if (recup->map[x][y] != '1' && !visited[x][y])
+	if ((recup->map[x][y] == '0' || recup->map[x][y] == 'C') && !visited[x][y])
 		return (1);
 	return (0);
 }
@@ -48,7 +46,7 @@ void process_neighbors(t_recup *recup, t_coord *queue, int *rear, t_coord curren
 	}
 }
 
-void bfs(t_recup *recup, int start_x, int start_y, int **visited)
+void bfs(t_recup *recup, int **visited)
 {
 	t_coord queue[recup->nblines * recup->line_len];
 	int front;
@@ -60,8 +58,8 @@ void bfs(t_recup *recup, int start_x, int start_y, int **visited)
 	init_movements(dx, dy);
 	front = 0;
 	rear = 0;
-	enqueue(queue, &rear, start_x, start_y);
-	visited[start_x][start_y] = 1;
+	enqueue(queue, &rear, recup->coord_charact.x, recup->coord_charact.y); // Utilise recup->coord_charact
+	visited[recup->coord_charact.x][recup->coord_charact.y] = 1;
 	while (front < rear)
 	{
 		current = queue[front++];
@@ -70,11 +68,12 @@ void bfs(t_recup *recup, int start_x, int start_y, int **visited)
 }
 
 // Vérifie si tous les collectibles et la sortie sont accessibles
-int	check_collectibles_exit(t_recup *recup, int **visited)
+int check_collectibles_exit(t_recup *recup, int **visited)
 {
-	int	i;
-	int	j;
+	int i;
+	int j;
 
+	// Vérifier les collectibles
 	i = 0;
 	while (i < recup->nblines)
 	{
@@ -87,6 +86,8 @@ int	check_collectibles_exit(t_recup *recup, int **visited)
 		}
 		i++;
 	}
+
+	// Vérifier la sortie
 	i = 0;
 	while (i < recup->nbr_exit)
 	{
@@ -94,15 +95,16 @@ int	check_collectibles_exit(t_recup *recup, int **visited)
 			return (0);
 		i++;
 	}
+
 	return (1);
 }
 
 // Alloue et initialise la matrice visited
-int	**init_visited(t_recup *recup)
+int **init_visited(t_recup *recup)
 {
-	int	**visited;
-	int	i;
-	int	j;
+	int **visited;
+	int i;
+	int j;
 
 	visited = malloc(sizeof(int *) * recup->nblines);
 	if (!visited)
@@ -127,26 +129,33 @@ int	**init_visited(t_recup *recup)
 }
 
 // Vérifie si un chemin valide existe
-int	is_path_valid(t_recup *recup)
+int is_path_valid(t_recup *recup)
 {
-	int	**visited;
-	int	valid;
-	int	i;
+	int **visited;
+	int valid;
 
 	visited = init_visited(recup);
 	if (!visited)
 		return (0);
-	bfs(recup, recup->coord_charact, visited);
+	bfs(recup, visited); // Appel simplifié de bfs
 	valid = check_collectibles_exit(recup, visited);
+	free_visited(visited, recup);
+	return (valid);
+}
+
+// Libère la matrice visited
+void free_visited(int **visited, t_recup *recup)
+{
+	int i;
+
 	i = 0;
 	while (i < recup->nblines)
 		free(visited[i++]);
 	free(visited);
-	return (valid);
 }
 
 // Vérifie et affiche une erreur si le chemin est invalide
-void	check_valid_path(t_recup *recup)
+void check_valid_path(t_recup *recup)
 {
 	if (!is_path_valid(recup))
 		ft_error(recup, "Error\nInvalid path: collectibles or exit are unreachable\n");

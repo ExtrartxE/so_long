@@ -130,6 +130,20 @@ void check_map_validity(t_recup *recup)
 
     bfs(recup, recup->coord_charact.x, recup->coord_charact.y, visited);
 
+    // Afficher la matrice visited pour vérifier le BFS
+    i = 0;
+    while (i < recup->nblines)
+    {
+        j = 0;
+        while (j < recup->line_len)
+        {
+            printf("%d ", visited[i][j]);
+            j++;
+        }
+        printf("\n");
+        i++;
+    }
+
     if (!check_collectibles(recup, visited))
         ft_error(recup, "Error\nCollectibles are unreachable\n");
 

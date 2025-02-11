@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/11 17:21:31 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/11 17:31:07 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/11 17:38:50 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,29 +71,46 @@ void process_neighbors(t_recup *recup, t_coord *queue, int *rear, t_coord curren
 
 void bfs(t_recup *recup, int **visited)
 {
-	t_coord queue[recup->nblines * recup->line_len];  // Taille de la queue en fonction de la map
-	int front;
-	int rear;
-	int dx[4];
-	int dy[4];
-	t_coord current;
+    t_coord queue[recup->nblines * recup->line_len];  // Taille de la queue en fonction de la map
+    int front;
+    int rear;
+    int dx[4];
+    int dy[4];
+    t_coord current;
 
-	init_movements(dx, dy);
-	front = 0;
-	rear = 0;
-	enqueue(queue, &rear, recup->coord_charact.x, recup->coord_charact.y);  // Démarre BFS depuis la position du personnage
-	visited[recup->coord_charact.x][recup->coord_charact.y] = 1;  // Marque comme visité
-	while (front < rear)
-	{
-		current = queue[front++];
-		process_neighbors(recup, queue, &rear, current, visited, dx, dy);  // Explore les voisins
-	}
-    if (!visited[exit_x][exit_y])
+    init_movements(dx, dy);
+    front = 0;
+    rear = 0;
+    enqueue(queue, &rear, recup->coord_charact.x, recup->coord_charact.y);  // Démarre BFS depuis la position du personnage
+    visited[recup->coord_charact.x][recup->coord_charact.y] = 1;  // Marque comme visité
+    while (front < rear)
     {
-        printf("Erreur: la sortie (%d, %d) n'est pas atteignable !\n", exit_x, exit_y);
-        return (0);
+        current = queue[front++];
+        process_neighbors(recup, queue, &rear, current, visited, dx, dy);  // Explore les voisins
+    }
+
+    // Vérifie si la première sortie est atteignable
+    if (!visited[recup->coord_exit[0].x][recup->coord_exit[0].y])
+    {
+        printf("Erreur: la sortie (%d, %d) n'est pas atteignable !\n", recup->coord_exit[0].x, recup->coord_exit[0].y);
+        return;
+    }
+
+    // Vérifie si la deuxième sortie est atteignable (si elle existe)
+    if (recup->nbr_exit > 1 && !visited[recup->coord_exit[1].x][recup->coord_exit[1].y])
+    {
+        printf("Erreur: la sortie (%d, %d) n'est pas atteignable !\n", recup->coord_exit[1].x, recup->coord_exit[1].y);
+        return;
+    }
+
+    // Vérifie si la troisième sortie est atteignable (si elle existe)
+    if (recup->nbr_exit > 2 && !visited[recup->coord_exit[2].x][recup->coord_exit[2].y])
+    {
+        printf("Erreur: la sortie (%d, %d) n'est pas atteignable !\n", recup->coord_exit[2].x, recup->coord_exit[2].y);
+        return;
     }
 }
+
 
 // Vérifie si tous les collectibles et la sortie sont accessibles
 int check_collectibles_exit(t_recup *recup, int **visited)

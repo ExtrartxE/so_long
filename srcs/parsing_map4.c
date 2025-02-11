@@ -1,5 +1,6 @@
 #include "so_long.h"
 #include <stdlib.h>
+#include <stdio.h> // Pour printf
 
 // Structure pour stocker les coordonnées d'une case
 typedef struct s_point {
@@ -116,6 +117,7 @@ void check_map_validity(t_recup *recup)
     int i;
     int j;
 
+    // Initialiser la matrice visited à 0
     i = 0;
     while (i < recup->nblines)
     {
@@ -128,9 +130,11 @@ void check_map_validity(t_recup *recup)
         i++;
     }
 
+    // Lancer le BFS à partir de la position du personnage
     bfs(recup, recup->coord_charact.x, recup->coord_charact.y, visited);
 
     // Afficher la matrice visited pour vérifier le BFS
+    printf("Matrice visited après BFS :\n");
     i = 0;
     while (i < recup->nblines)
     {
@@ -144,6 +148,7 @@ void check_map_validity(t_recup *recup)
         i++;
     }
 
+    // Vérifier les collectibles et la sortie
     if (!check_collectibles(recup, visited))
         ft_error(recup, "Error\nCollectibles are unreachable\n");
 

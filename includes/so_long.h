@@ -117,7 +117,7 @@ int		ft_emptyline(t_recup *recup);
 
 //parsing_map4.c
 void	check_valid_path(t_recup *recup);
-
+void free_visited(int **visited, t_recup *recup);
 //shift.c
 void	shift_up(t_recup *recup, int x, int y);
 void	shift_down(t_recup *recup, int x, int y);

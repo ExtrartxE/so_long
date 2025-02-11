@@ -1,4 +1,5 @@
 #include "so_long.h"
+#include <stdlib.h>
 
 // Structure pour stocker les coordonnées d'une case
 typedef struct s_point {
@@ -7,7 +8,7 @@ typedef struct s_point {
 } t_point;
 
 // Fonction pour vérifier si une case est valide et accessible
-int is_valid(t_recup *recup, int x, int y, int **visited)
+int is_valid(t_recup *recup, int x, int y, int visited[recup->nblines][recup->line_len])
 {
     if (x < 0 || y < 0 || x >= recup->nblines || y >= recup->line_len)
         return (0);
@@ -17,7 +18,7 @@ int is_valid(t_recup *recup, int x, int y, int **visited)
 }
 
 // Fonction BFS pour explorer la carte
-void bfs(t_recup *recup, int start_x, int start_y, int **visited)
+void bfs(t_recup *recup, int start_x, int start_y, int visited[recup->nblines][recup->line_len])
 {
     t_point queue[recup->nblines * recup->line_len];
     int front;
@@ -68,7 +69,7 @@ void bfs(t_recup *recup, int start_x, int start_y, int **visited)
 }
 
 // Fonction pour vérifier si tous les collectibles sont accessibles
-int check_collectibles(t_recup *recup, int **visited)
+int check_collectibles(t_recup *recup, int visited[recup->nblines][recup->line_len])
 {
     int i;
     int j;
@@ -89,7 +90,7 @@ int check_collectibles(t_recup *recup, int **visited)
 }
 
 // Fonction pour vérifier si la sortie est accessible
-int check_exit(t_recup *recup, int **visited)
+int check_exit(t_recup *recup, int visited[recup->nblines][recup->line_len])
 {
     int i;
 
@@ -101,31 +102,20 @@ int check_exit(t_recup *recup, int **visited)
 
         exit_x = recup->coord_exit[i].x;
         exit_y = recup->coord_exit[i].y;
-        printf("Checking exit at (%d, %d): %d\n", exit_x, exit_y, visited[exit_x][exit_y]);
         if (!visited[exit_x][exit_y])
-            return (0);
+            return (0); // La sortie n'est pas accessible
         i++;
     }
-    return (1);
+    return (1); // La sortie est accessible
 }
 
 // Fonction principale pour vérifier la validité de la carte
 void check_map_validity(t_recup *recup)
 {
-    int **visited;
+    int visited[recup->nblines][recup->line_len];
     int i;
     int j;
 
-    // Allocation dynamique pour le tableau visited
-    visited = malloc(sizeof(int *) * recup->nblines);
-    i = 0;
-    while (i < recup->nblines)
-    {
-        visited[i] = malloc(sizeof(int) * recup->line_len);
-        i++;
-    }
-
-    // Initialisation du tableau visited
     i = 0;
     while (i < recup->nblines)
     {
@@ -138,23 +128,11 @@ void check_map_validity(t_recup *recup)
         i++;
     }
 
-    // Lancer le BFS depuis le personnage
     bfs(recup, recup->coord_charact.x, recup->coord_charact.y, visited);
 
-    // Vérifier l'accessibilité des collectibles
     if (!check_collectibles(recup, visited))
         ft_error(recup, "Error\nCollectibles are unreachable\n");
 
-    // Vérifier l'accessibilité de la sortie
     if (!check_exit(recup, visited))
         ft_error(recup, "Error\nExit is unreachable\n");
-
-    // Libérer la mémoire allouée pour visited
-    i = 0;
-    while (i < recup->nblines)
-    {
-        free(visited[i]);
-        i++;
-    }
-    free(visited);
 }

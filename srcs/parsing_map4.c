@@ -103,10 +103,10 @@ int check_exit(t_recup *recup, int visited[recup->nblines][recup->line_len])
         exit_x = recup->coord_exit[i].x;
         exit_y = recup->coord_exit[i].y;
         if (!visited[exit_x][exit_y])
-            return (0); // La sortie n'est pas accessible
+            return (0);
         i++;
     }
-    return (1); // La sortie est accessible
+    return (1);
 }
 
 // Fonction principale pour vérifier la validité de la carte

@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/11 16:52:23 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/11 17:53:58 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	ft_parsing_errors2(t_recup *recup)
 		ft_error(recup, "Error\nProblem with surround\n");
 	if (ft_first_last_carac(recup) == 1)
 		ft_error(recup, "Error\nProblem with surround\n");
-    check_valid_path(recup);
+	check_map_validity(recup);
 }
 
 void	ft_error(t_recup *recup, char *str)

@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/10 12:34:05 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/11 16:48:13 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,8 +116,7 @@ int		ft_rectangular(t_recup *recup);
 int		ft_emptyline(t_recup *recup);
 
 //parsing_map4.c
-int	ft_check_coll_surround(t_recup *recup, int i, int j);
-int	ft_check_coll(t_recup *recup);;
+
 
 //shift.c
 void	shift_up(t_recup *recup, int x, int y);

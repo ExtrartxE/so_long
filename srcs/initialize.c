@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/12 17:09:39 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/13 20:18:06 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@ void	ft_initialisation(t_recup *recup)
 	recup->nblines = 0;
 	recup->sizeline = 0;
 	recup->map = NULL;
+	recup->map_copy = NULL;
 	recup->up = 0;
 	recup->down = 0;
 	recup->right = 0;

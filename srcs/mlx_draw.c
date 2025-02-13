@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/17 17:17:18 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/13 19:10:41 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ int	check_win(t_recup *recup)
 
 void	ft_mlx(t_recup *recup)
 {
+	back_track(recup->map, recup->coord_charact.x, recup->coord_charact.y);
 	ft_parsing_errors2(recup);
 	ft_mlx_init(recup);
 	ft_draw(recup);

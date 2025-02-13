@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/13 19:07:45 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/13 19:20:11 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/13 19:43:24 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,10 @@ void	free_copy(char **copy, int nblines)
 	free(copy);
 }
 
-void	back_track(char **map, int y, int x)
+void    back_track(char **map, int y, int x, int nblines, int line_len)
 {
+    if (y < 0 || x < 0 || y >= nblines || x >= line_len)
+        return;
 	map[y][x] = '2';
 	if (map[y + 1][x] != '1' && map[y + 1][x] != '2')
 		back_track(map, y + 1, x);
@@ -104,8 +106,8 @@ void	check_map_validity(t_recup *recup)
 	map_copy = copy_map(recup->map, recup->nblines, recup->line_len);
 	if (!map_copy)
 		ft_error(recup, "Error\nFailed to copy map\n");
-	back_track(map_copy, recup->coord_charact.x, recup->coord_charact.y);
-	if (!check_collectibles(map_copy, recup->nblines, recup->line_len))
+    back_track(map_copy, recup->coord_charact.x, recup->coord_charact.y, recup->nblines, recup->line_len);
+    if (!check_collectibles(map_copy, recup->nblines, recup->line_len))
 	{
 		free_copy(map_copy, recup->nblines);
 		ft_error(recup, "Error\nCollectibles are unreachable\n");

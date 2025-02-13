@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/13 19:09:50 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/13 19:19:43 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,9 @@ void	ft_parsing_errors2(t_recup *recup)
 		ft_error(recup, "Error\nProblem with surround\n");
 	if (ft_first_last_carac(recup) == 1)
 		ft_error(recup, "Error\nProblem with surround\n");
-	if (!check_collectibles(recup->map, recup->nblines, recup->line_len))
-		ft_error(recup, "Error\nCollectibles are unreachable\n");
-	if (!check_exit(recup->map, recup->coord_exit[0].x, recup->coord_exit[0].y))
-		ft_error(recup, "Error\nExit is unreachable\n");
+	
+	
+		check_map_validity(recup);
 }
 
 void	ft_error(t_recup *recup, char *str)

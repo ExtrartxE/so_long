@@ -6,11 +6,56 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/13 19:07:45 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/13 19:10:52 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/13 19:20:11 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
+
+char	**copy_map(char **map, int nblines, int line_len)
+{
+	char	**copy;
+	int		i;
+	int		j;
+
+	copy = malloc(sizeof(char *) * nblines);
+	if (!copy)
+		return (NULL);
+	i = 0;
+	while (i < nblines)
+	{
+		copy[i] = malloc(sizeof(char) * (line_len + 1));
+		if (!copy[i])
+		{
+			while (i >= 0)
+				free(copy[i--]);
+			free(copy);
+			return (NULL);
+		}
+		j = 0;
+		while (j < line_len)
+		{
+			copy[i][j] = map[i][j];
+			j++;
+		}
+		copy[i][j] = '\0';
+		i++;
+	}
+	return (copy);
+}
+
+void	free_copy(char **copy, int nblines)
+{
+	int	i;
+
+	i = 0;
+	while (i < nblines)
+	{
+		free(copy[i]);
+		i++;
+	}
+	free(copy);
+}
 
 void	back_track(char **map, int y, int x)
 {
@@ -50,4 +95,25 @@ int	check_exit(char **map, int exit_x, int exit_y)
 	if (map[exit_x][exit_y] != '2')
 		return (0);
 	return (1);
+}
+
+void	check_map_validity(t_recup *recup)
+{
+	char	**map_copy;
+
+	map_copy = copy_map(recup->map, recup->nblines, recup->line_len);
+	if (!map_copy)
+		ft_error(recup, "Error\nFailed to copy map\n");
+	back_track(map_copy, recup->coord_charact.x, recup->coord_charact.y);
+	if (!check_collectibles(map_copy, recup->nblines, recup->line_len))
+	{
+		free_copy(map_copy, recup->nblines);
+		ft_error(recup, "Error\nCollectibles are unreachable\n");
+	}
+	if (!check_exit(map_copy, recup->coord_exit[0].x, recup->coord_exit[0].y))
+	{
+		free_copy(map_copy, recup->nblines);
+		ft_error(recup, "Error\nExit is unreachable\n");
+	}
+	free_copy(map_copy, recup->nblines);
 }

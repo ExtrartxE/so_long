@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/13 19:07:45 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/13 19:43:24 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/13 19:44:59 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,19 +57,20 @@ void	free_copy(char **copy, int nblines)
 	free(copy);
 }
 
-void    back_track(char **map, int y, int x, int nblines, int line_len)
+void	back_track(char **map, int y, int x, int nblines, int line_len)
 {
     if (y < 0 || x < 0 || y >= nblines || x >= line_len)
-        return;
-	map[y][x] = '2';
-	if (map[y + 1][x] != '1' && map[y + 1][x] != '2')
-		back_track(map, y + 1, x);
-	if (map[y - 1][x] != '1' && map[y - 1][x] != '2')
-		back_track(map, y - 1, x);
-	if (map[y][x + 1] != '1' && map[y][x + 1] != '2')
-		back_track(map, y, x + 1);
-	if (map[y][x - 1] != '1' && map[y][x - 1] != '2')
-		back_track(map, y, x - 1);
+        return; // Éviter les accès hors limites
+
+    map[y][x] = '2';
+    if (y + 1 < nblines && map[y + 1][x] != '1' && map[y + 1][x] != '2')
+        back_track(map, y + 1, x, nblines, line_len);
+    if (y - 1 >= 0 && map[y - 1][x] != '1' && map[y - 1][x] != '2')
+        back_track(map, y - 1, x, nblines, line_len);
+    if (x + 1 < line_len && map[y][x + 1] != '1' && map[y][x + 1] != '2')
+        back_track(map, y, x + 1, nblines, line_len);
+    if (x - 1 >= 0 && map[y][x - 1] != '1' && map[y][x - 1] != '2')
+        back_track(map, y, x - 1, nblines, line_len);
 }
 
 int	check_collectibles(char **map, int nblines, int line_len)

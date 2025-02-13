@@ -57,29 +57,27 @@ int	check_map(char **map)
 
 void	check_map_validity(t_recup *recup)
 {
-	char	**map_copy;
 	int		i;
 
-	map_copy = ft_dup_tab(recup->map, recup->nblines);
-	if (!map_copy)
+	if (!recup->map_copy)
 		ft_error(recup, "Error\nFailed to copy map\n");
-	back_track(map_copy, recup->coord_charact.x, recup->coord_charact.y);
-	if (!check_map(map_copy))
+	back_track(recup->map_copy, recup->coord_charact.x, recup->coord_charact.y);
+	if (!check_map(recup->map_copy))
 	{
 		i = 0;
 		while (i < recup->nblines)
 		{
-			free(map_copy[i]);
+			free(recup->map_copy[i]);
 			i++;
 		}
-		free(map_copy);
+		free(recup->map_copy);
 		ft_error(recup, "Error\nCollectibles or exit are unreachable\n");
 	}
 	i = 0;
 	while (i < recup->nblines)
 	{
-		free(map_copy[i]);
+		free(recup->map_copy[i]);
 		i++;
 	}
-	free(map_copy);
+	free(recup->map_copy);
 }

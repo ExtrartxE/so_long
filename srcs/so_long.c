@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:49:53 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/13 20:11:43 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/13 20:16:25 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	ft_parsing_map(t_recup *recup, char *fichier)
 			ft_error(recup, "Error\nProblem with GNL\n");
 		if (ret != 0)
 		{
-			char	**ft_dup_tab(char **tab, int size);
+			ft_copy_map(recup, str);
 			recup->map_copy = ft_dup_tab(recup->map, recup->nblines);
 		}
 		if (str)

@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:49:53 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/09 18:16:30 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/13 19:35:05 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ void	ft_parsing_map(t_recup *recup, char *fichier)
 		}
 	}
 	close(fd);
+	check_map_validity(recup);
 	ft_mlx(recup);
 }
 

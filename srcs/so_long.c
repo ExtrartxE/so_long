@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:49:53 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/13 20:21:13 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/14 15:12:26 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ void	ft_parsing_map(t_recup *recup, char *fichier)
 	if (fd == -1)
 		ft_error(recup, "Error\nInvalid file\n");
 	ft_malloc(recup);
-	recup->map_copy = ft_dup_tab(recup->map, recup->nblines);
 	while (ret != 0)
 	{
 		ret = get_next_line(fd, &str);

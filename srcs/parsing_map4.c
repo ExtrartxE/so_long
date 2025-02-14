@@ -1,83 +1,74 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing_map4.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/14 15:22:05 by paboute           #+#    #+#             */
+/*   Updated: 2025/02/14 15:22:17 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "so_long.h"
 
-char	**ft_dup_tab(char **tab, int size)
-{
-	char	**new_tab;
-	int		i;
 
-	i = -1;
-	new_tab = malloc(sizeof(char *) * (size + 1));
-	if (!new_tab)
-		return (NULL);
-	while (++i < size)
-	{
-		new_tab[i] = ft_strdup(tab[i]);
-		if (!new_tab[i])
-		{
-			while (i >= 0)
-				free(new_tab[i--]);
-			free(new_tab);
-			return (NULL);
-		}
-	}
-	new_tab[i] = NULL;
-	return (new_tab);
+void    ft_flood_fill(char **map, int y, int x)
+{
+    if (map[y][x] == '1' || map[y][x] == 'F')
+        return;
+    
+    map[y][x] = 'F'; // Marquer la case comme visitée
+    
+    ft_flood_fill(map, y + 1, x);
+    ft_flood_fill(map, y - 1, x);
+    ft_flood_fill(map, y, x + 1);
+    ft_flood_fill(map, y, x - 1);
 }
 
-void	back_track(char **map, int y, int x)
+int ft_valid_path(t_recup *recup)
 {
-	map[y][x] = '2';
-	if (map[y + 1][x] != '1' && map[y + 1][x] != '2')
-		back_track(map, y + 1, x);
-	if (map[y - 1][x] != '1' && map[y - 1][x] != '2')
-		back_track(map, y - 1, x);
-	if (map[y][x + 1] != '1' && map[y][x + 1] != '2')
-		back_track(map, y, x + 1);
-	if (map[y][x - 1] != '1' && map[y][x - 1] != '2')
-		back_track(map, y, x - 1);
+    char    **map_copy;
+    int     i, j;
+
+    // Allocation et copie de la map
+    map_copy = malloc(sizeof(char *) * recup->nblines);
+    if (!map_copy)
+        return (0);
+    for (i = 0; i < recup->nblines; i++)
+    {
+        map_copy[i] = strdup(recup->map[i]);
+        if (!map_copy[i])
+            return (0);
+    }
+    
+    // Lancer le backtracking depuis la position du joueur
+    ft_flood_fill(map_copy, recup->coord_charact.y, recup->coord_charact.x);
+    
+    // Vérifier si tous les collectibles et la sortie sont accessibles
+    for (i = 0; i < recup->nblines; i++)
+    {
+        for (j = 0; j < recup->sizeline; j++)
+        {
+            if (recup->map[i][j] == 'C' || recup->map[i][j] == 'E')
+            {
+                if (map_copy[i][j] != 'F')
+                {
+                    // Libérer la copie de la map avant de retourner une erreur
+                    for (int k = 0; k < recup->nblines; k++)
+                        free(map_copy[k]);
+                    free(map_copy);
+                    return (0);
+                }
+            }
+        }
+    }
+    
+    // Libérer la copie de la map
+    for (i = 0; i < recup->nblines; i++)
+        free(map_copy[i]);
+    free(map_copy);
+    
+    return (1);
 }
 
-int	check_map(char **map)
-{
-	int	i;
-	int	j;
-
-	i = -1;
-	while (map[++i])
-	{
-		j = -1;
-		while (map[i][++j])
-		{
-			if (map[i][j] == 'E' || map[i][j] == 'C')
-				return (0);
-		}
-	}
-	return (1);
-}
-
-void	check_map_validity(t_recup *recup)
-{
-	int		i;
-
-	if (!recup->map_copy)
-		ft_error(recup, "Error\nFailed to copy map\n");
-	back_track(recup->map_copy, recup->coord_charact.x, recup->coord_charact.y);
-	if (!check_map(recup->map_copy))
-	{
-		i = 0;
-		while (i < recup->nblines)
-		{
-			free(recup->map_copy[i]);
-			i++;
-		}
-		free(recup->map_copy);
-		ft_error(recup, "Error\nCollectibles or exit are unreachable\n");
-	}
-	i = 0;
-	while (i < recup->nblines)
-	{
-		free(recup->map_copy[i]);
-		i++;
-	}
-	free(recup->map_copy);
-}

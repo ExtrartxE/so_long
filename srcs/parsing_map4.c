@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 15:22:05 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/14 15:22:17 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/14 15:26:55 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,12 @@ int ft_valid_path(t_recup *recup)
     {
         map_copy[i] = strdup(recup->map[i]);
         if (!map_copy[i])
+        {
+            while (--i >= 0)
+                free(map_copy[i]);
+            free(map_copy);
             return (0);
+        }
     }
     
     // Lancer le backtracking depuis la position du joueur
@@ -54,7 +59,6 @@ int ft_valid_path(t_recup *recup)
             {
                 if (map_copy[i][j] != 'F')
                 {
-                    // Libérer la copie de la map avant de retourner une erreur
                     for (int k = 0; k < recup->nblines; k++)
                         free(map_copy[k]);
                     free(map_copy);

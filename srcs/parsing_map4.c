@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/14 15:22:05 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/14 15:26:55 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/14 15:28:33 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,28 @@ void    ft_flood_fill(char **map, int y, int x)
     ft_flood_fill(map, y, x - 1);
 }
 
+int ft_check_validity(t_recup *recup, char **map_copy)
+{
+    int i, j;
+    for (i = 0; i < recup->nblines; i++)
+    {
+        for (j = 0; j < recup->sizeline; j++)
+        {
+            if (recup->map[i][j] == 'C' || recup->map[i][j] == 'E')
+            {
+                if (map_copy[i][j] != 'F')
+                    return (0);
+            }
+        }
+    }
+    return (1);
+}
+
 int ft_valid_path(t_recup *recup)
 {
     char    **map_copy;
-    int     i, j;
+    int     i;
 
-    // Allocation et copie de la map
     map_copy = malloc(sizeof(char *) * recup->nblines);
     if (!map_copy)
         return (0);
@@ -47,32 +63,12 @@ int ft_valid_path(t_recup *recup)
         }
     }
     
-    // Lancer le backtracking depuis la position du joueur
     ft_flood_fill(map_copy, recup->coord_charact.y, recup->coord_charact.x);
+    int valid = ft_check_validity(recup, map_copy);
     
-    // Vérifier si tous les collectibles et la sortie sont accessibles
-    for (i = 0; i < recup->nblines; i++)
-    {
-        for (j = 0; j < recup->sizeline; j++)
-        {
-            if (recup->map[i][j] == 'C' || recup->map[i][j] == 'E')
-            {
-                if (map_copy[i][j] != 'F')
-                {
-                    for (int k = 0; k < recup->nblines; k++)
-                        free(map_copy[k]);
-                    free(map_copy);
-                    return (0);
-                }
-            }
-        }
-    }
-    
-    // Libérer la copie de la map
     for (i = 0; i < recup->nblines; i++)
         free(map_copy[i]);
     free(map_copy);
     
-    return (1);
+    return valid;
 }
-

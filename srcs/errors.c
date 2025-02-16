@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/14 15:21:02 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/16 14:26:03 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,9 @@ void	ft_parsing_errors2(t_recup *recup)
 		ft_error(recup, "Error\nProblem with surround\n");
 	if (ft_first_last_carac(recup) == 1)
 		ft_error(recup, "Error\nProblem with surround\n");
-	if (!ft_valid_path(recup))
+	if (!is_possible(recup))
         ft_error(recup, "Error\nMap has unreachable elements\n");
+	
 }
 
 void	ft_error(t_recup *recup, char *str)

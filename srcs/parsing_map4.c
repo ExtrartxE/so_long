@@ -1,74 +1,63 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parsing_map4.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/14 15:22:05 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/14 15:28:33 by paboute          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "so_long.h"
 
-
-void    ft_flood_fill(char **map, int y, int x)
+char	**ft_dup_tab(char **tab, int size)
 {
-    if (map[y][x] == '1' || map[y][x] == 'F')
-        return;
-    
-    map[y][x] = 'F'; // Marquer la case comme visitée
-    
-    ft_flood_fill(map, y + 1, x);
-    ft_flood_fill(map, y - 1, x);
-    ft_flood_fill(map, y, x + 1);
-    ft_flood_fill(map, y, x - 1);
+	char	**new_tab;
+	int		i;
+	i = -1;
+	new_tab = malloc(sizeof(char *) * (size + 1));
+	if (!new_tab)
+		return (NULL);
+	while (++i < size)
+	{
+		new_tab[i] = ft_strdup(tab[i]);
+		if (!new_tab[i])
+		{
+			ft_free(new_tab, i);
+			ft_error(NULL, "Error\nMemory allocation failed\n");
+		}
+	}
+	new_tab[i] = NULL;
+	return (new_tab);
 }
 
-int ft_check_validity(t_recup *recup, char **map_copy)
+void	back_track(char **map, int y, int x)
 {
-    int i, j;
-    for (i = 0; i < recup->nblines; i++)
-    {
-        for (j = 0; j < recup->sizeline; j++)
-        {
-            if (recup->map[i][j] == 'C' || recup->map[i][j] == 'E')
-            {
-                if (map_copy[i][j] != 'F')
-                    return (0);
-            }
-        }
-    }
-    return (1);
+	map[y][x] = '2';
+	if (map[y + 1][x] != '1' && map[y + 1][x] != '2')
+		back_track(map, y + 1, x);
+	if (map[y - 1][x] != '1' && map[y - 1][x] != '2')
+		back_track(map, y - 1, x);
+	if (map[y][x + 1] != '1' && map[y][x + 1] != '2')
+		back_track(map, y, x + 1);
+	if (map[y][x - 1] != '1' && map[y][x - 1] != '2')
+		back_track(map, y, x - 1);
 }
 
-int ft_valid_path(t_recup *recup)
+int	check_map(char **map)
 {
-    char    **map_copy;
-    int     i;
+	int	i;
+	int	j;
+	i = -1;
+	while (map[++i])
+	{
+		j = -1;
+		while (map[i][++j])
+		{
+			if (map[i][j] == 'E' || map[i][j] == 'C')
+				return (0);
+		}
+	}
+	return (1);
+}
 
-    map_copy = malloc(sizeof(char *) * recup->nblines);
-    if (!map_copy)
-        return (0);
-    for (i = 0; i < recup->nblines; i++)
-    {
-        map_copy[i] = strdup(recup->map[i]);
-        if (!map_copy[i])
-        {
-            while (--i >= 0)
-                free(map_copy[i]);
-            free(map_copy);
-            return (0);
-        }
-    }
-    
-    ft_flood_fill(map_copy, recup->coord_charact.y, recup->coord_charact.x);
-    int valid = ft_check_validity(recup, map_copy);
-    
-    for (i = 0; i < recup->nblines; i++)
-        free(map_copy[i]);
-    free(map_copy);
-    
-    return valid;
+int	is_possible(t_recup *recup)
+{
+	if (!recup->map_copy)
+		ft_error(recup, "Error\nMemory allocation failed\n");
+	back_track(recup->map_copy, recup->coord_charact.x, recup->coord_charact.y);
+	if (!check_map(recup->map_copy))
+		ft_error(recup, "Error\nMap has unreachable elements\n");
+	ft_free(recup->map_copy, recup->nblines);
+	return (1);
 }

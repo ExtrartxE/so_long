@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:49:53 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/16 15:32:08 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/16 15:42:11 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,10 @@ void	ft_parsing_map(t_recup *recup, char *fichier)
  
 	ret = 1;
 	str = NULL;
+	printf("recup->map = %p\n", recup->map);  // Affiche l'adresse de map
+	printf("recup->sizeline = %d\n", recup->sizeline);  // Affiche la taille de la ligne
+	if (!recup->map)
+    printf("map is NULL\n");  // Vérifie si map est NULL avant l'appel à ft_dup_tab
 	recup->map_copy = ft_dup_tab(recup->map, recup->sizeline);
 	fd = open(fichier, O_RDONLY);
 	if (fd == -1)

@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:49:53 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/16 15:55:02 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/16 15:59:05 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,10 @@ void	parsing(t_recup *recup, char *fichier)
 		if (ret == -1)
 			ft_error(recup, "Error\nProblem with GNL\n");
 		if (ret != 0)
+		{
 			ft_map(recup, str);
+			printf("[parsing] recup->map after ft_map = %p\n", recup->map);
+		}
 		free(str);
 	}
 	close(fd);

@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/16 14:05:08 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/16 14:57:48 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,8 @@ typedef struct s_recup
 	int		nblines;
 	int		sizeline;
 	char	**map;
-	char	**map_copy;
+	char	**map_copy; //??
+	int		size_copy; //??
 	int		up;
 	int		down;
 	int		right;
@@ -119,8 +120,7 @@ int		ft_emptyline(t_recup *recup);
 //parsing_map4.c
 int	is_possible(t_recup *recup);
 char	**ft_dup_tab(char **tab, int size);
-
-
+int get_tab_size(char **tab);
 
 //shift.c
 void	shift_up(t_recup *recup, int x, int y);

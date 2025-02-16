@@ -1,9 +1,23 @@
 #include "so_long.h"
 
+int get_tab_size(char **map)
+{
+    int size = 0;
+
+    while (map[size])
+    {
+        size++;
+    }
+    return size;
+}
+
 char	**ft_dup_tab(char **tab, int size)
 {
 	char	**new_tab;
 	int		i;
+
+	if (!tab || size <= 0)
+		return (NULL);
 	i = -1;
 	new_tab = malloc(sizeof(char *) * (size + 1));
 	if (!new_tab)
@@ -40,6 +54,7 @@ int	check_map(char **map)
 {
 	int		i;
 	int		j;
+	
 	i = -1;
 	while (map[++i])
 	{

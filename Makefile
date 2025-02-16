@@ -1,7 +1,7 @@
 NAME = so_long
 
 CC = clang
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -g -Wall -Wextra -Werror
 IFLAGS = -I$(INC_DIR) -I$(MLX_DIR)
 
 SRCS_DIR = srcs

@@ -1,16 +1,5 @@
 #include "so_long.h"
 
-int get_tab_size(char **map)
-{
-    int size = 0;
-
-    while (map[size])
-    {
-        size++;
-    }
-    return size;
-}
-
 char	**ft_dup_tab(char **tab, int size)
 {
 	char	**new_tab;

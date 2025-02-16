@@ -13,7 +13,9 @@ char	**ft_dup_tab(char **tab, int size)
 		new_tab[i] = ft_strdup(tab[i]);
 		if (!new_tab[i])
 		{
-			ft_free(new_tab, i);
+			while (--i >= 0)
+				free(new_tab[i]);
+			free(new_tab);
 			ft_error(NULL, "Error\nMemory allocation failed\n");
 		}
 	}
@@ -36,8 +38,8 @@ void	back_track(char **map, int y, int x)
 
 int	check_map(char **map)
 {
-	int	i;
-	int	j;
+	int		i;
+	int		j;
 	i = -1;
 	while (map[++i])
 	{
@@ -55,9 +57,12 @@ int	is_possible(t_recup *recup)
 {
 	if (!recup->map_copy)
 		ft_error(recup, "Error\nMemory allocation failed\n");
-	back_track(recup->map_copy, recup->coord_charact.x, recup->coord_charact.y);
+	back_track(recup->map_copy, recup->coord_charact.y, recup->coord_charact.x);
 	if (!check_map(recup->map_copy))
+	{
+		ft_free(recup);
 		ft_error(recup, "Error\nMap has unreachable elements\n");
-	ft_free(recup->map_copy, recup->nblines);
+	}
+	ft_free(recup);
 	return (1);
 }

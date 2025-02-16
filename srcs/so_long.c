@@ -6,44 +6,48 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:49:53 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/16 15:42:11 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/16 15:55:02 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "so_long.h"
 
-void	ft_parsing_map(t_recup *recup, char *fichier)
+void ft_parsing_map(t_recup *recup, char *fichier)
 {
-	int		fd;
-	int		ret;
-	char	*str;
- 
-	ret = 1;
-	str = NULL;
-	printf("recup->map = %p\n", recup->map);  // Affiche l'adresse de map
-	printf("recup->sizeline = %d\n", recup->sizeline);  // Affiche la taille de la ligne
-	if (!recup->map)
-    printf("map is NULL\n");  // Vérifie si map est NULL avant l'appel à ft_dup_tab
-	recup->map_copy = ft_dup_tab(recup->map, recup->sizeline);
-	fd = open(fichier, O_RDONLY);
-	if (fd == -1)
-		ft_error(recup, "Error\nInvalid file\n");
-	ft_malloc(recup);
-	while (ret != 0)
-	{
-		ret = get_next_line(fd, &str);
-		if (ret == -1)
-			ft_error(recup, "Error\nProblem with GNL\n");
-		if (ret != 0)
-			ft_copy_map(recup, str);
-		if (str)
-		{
-			free(str);
-			str = NULL;
-		}
-	}
-	close(fd);
-	ft_mlx(recup);
+    int fd;
+    int ret;
+    char *str;
+
+    ret = 1;
+    str = NULL;
+    printf("[ft_parsing_map] recup->map = %p\n", recup->map);
+    printf("[ft_parsing_map] recup->sizeline = %d\n", recup->sizeline);
+    if (!recup->map)
+        printf("[ft_parsing_map] map is NULL before duplication\n");
+    
+    recup->map_copy = ft_dup_tab(recup->map, recup->sizeline);
+    printf("[ft_parsing_map] recup->map_copy = %p\n", recup->map_copy);
+    
+    fd = open(fichier, O_RDONLY);
+    if (fd == -1)
+        ft_error(recup, "Error\nInvalid file\n");
+    
+    ft_malloc(recup);
+    while (ret != 0)
+    {
+        ret = get_next_line(fd, &str);
+        if (ret == -1)
+            ft_error(recup, "Error\nProblem with GNL\n");
+        if (ret != 0)
+            ft_copy_map(recup, str);
+        if (str)
+        {
+            free(str);
+            str = NULL;
+        }
+    }
+    close(fd);
+    ft_mlx(recup);
 }
 
 int	ft_fd(t_recup *recup, char *fichier)
@@ -78,6 +82,9 @@ void	parsing(t_recup *recup, char *fichier)
 		free(str);
 	}
 	close(fd);
+
+	printf("[parsing] recup->map after ft_map = %p\n", recup->map);
+
 	ft_parsing_errors(recup);
 	if (recup->sizeline == 0 || recup->nblines == 0)
 		ft_error(recup, "Error\nNo Map\n");

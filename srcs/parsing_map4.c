@@ -1,32 +1,44 @@
 #include "so_long.h"
 
-char	**ft_dup_tab(char **tab, int size)
+char **ft_dup_tab(char **tab, int size)
 {
-	char	**new_tab;
-	int		i;
+    char **new_tab;
+    int i;
 
-	if (!tab || size <= 0)
-		return (NULL);
-	i = -1;
-	printf("Error 1 : entree ft dup");
-	new_tab = malloc(sizeof(char *) * (size + 1));
-	if (!new_tab)
-		return (NULL);
-	while (++i < size)
-	{
-		printf("Error 2 : entree while");
-		new_tab[i] = ft_strdup(tab[i]);
-		if (!new_tab[i])
-		{
-			while (--i >= 0)
-				free(new_tab[i]);
-			free(new_tab);
-			ft_error(NULL, "Error2\nMemory allocation failed\n");
-		}
-	}
-	new_tab[i] = NULL;
-	return (new_tab);
+    if (!tab || size <= 0)
+    {
+        printf("[ft_dup_tab] Received NULL tab or size <= 0\n");
+        return (NULL);
+    }
+    
+    printf("[ft_dup_tab] Starting duplication of map\n");
+    
+    new_tab = malloc(sizeof(char *) * (size + 1));
+    if (!new_tab)
+    {
+        printf("[ft_dup_tab] Memory allocation failed for new_tab\n");
+        return (NULL);
+    }
+    
+    i = -1;
+    while (++i < size)
+    {
+        new_tab[i] = ft_strdup(tab[i]);
+        if (!new_tab[i])
+        {
+            printf("[ft_dup_tab] Memory allocation failed for new_tab[%d]\n", i);
+            while (--i >= 0)
+                free(new_tab[i]);
+            free(new_tab);
+            return (NULL);
+        }
+    }
+    new_tab[i] = NULL;
+    
+    printf("[ft_dup_tab] Duplication successful\n");
+    return (new_tab);
 }
+
 
 void	back_track(char **map, int y, int x)
 {

@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parsing_map.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/16 15:58:34 by paboute          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "so_long.h"
 
 int	ft_depart(t_recup *recup, char c, int i, int j)
@@ -79,14 +67,6 @@ int	ft_is_map(t_recup *recup, char *str)
 
 void	ft_map(t_recup *recup, char *str)
 {
-	printf("[ft_map] Received line: %s\n", str);
-	if (!str || !*str)
-	{
-		printf("[ft_map] Empty line detected\n");
-		return;
-	}
-	// Ajoute ici un printf pour voir où est stockée la ligne
-
 	int			i;
 	static int	snblines = 0;
 	static int	ssizeline = -1;

@@ -10,7 +10,7 @@ OBJS_DIR = objs
 MLX_DIR = minilibx-linux
 
 INC = so_long.h mlx.h mlx_int.h
-SRCS = so_long.c errors.c initialize.c get_next_line.c get_next_line_utils.c parsing_map.c parsing_map2.c parsing_map3.c parsing_map4.c draw.c mlx_draw.c events.c actualization.c shift.c free.c
+SRCS = so_long.c errors.c initialize.c get_next_line.c get_next_line_utils.c parsing_map.c parsing_map2.c parsing_map3.c validate_map.c draw.c mlx_draw.c events.c actualization.c shift.c free.c
 MLX = libmlx.a
 
 OBJS = $(addprefix $(OBJS_DIR)/, $(SRCS:.c=.o))

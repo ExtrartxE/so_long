@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 17:08:23 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/16 15:31:17 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/18 16:41:21 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,9 +117,8 @@ int		ft_first_last_carac(t_recup *recup);
 int		ft_rectangular(t_recup *recup);
 int		ft_emptyline(t_recup *recup);
 
-//parsing_map4.c
-int	is_possible(t_recup *recup);
-char	**ft_dup_tab(char **tab, int size);
+//validate_map.c
+int		ft_is_possible(t_recup *recup);
 
 //shift.c
 void	shift_up(t_recup *recup, int x, int y);

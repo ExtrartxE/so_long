@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 17:49:53 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/18 15:38:33 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/18 16:22:26 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_parsing_map(t_recup *recup, char *fichier)
 	int		fd;
 	int		ret;
 	char	*str;
- 
+
 	ret = 1;
 	str = NULL;
 	fd = open(fichier, O_RDONLY);

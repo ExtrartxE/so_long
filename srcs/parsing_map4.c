@@ -1,87 +1,57 @@
 #include "so_long.h"
 
-char **ft_dup_tab(char **tab, int size)
+// Fonction récursive pour explorer la carte
+static void explore_map(t_recup *recup, int x, int y, int visited[recup->nblines][recup->sizeline])
 {
-    char **new_tab;
-    int i;
+    // Si la case est hors limites ou déjà visitée, on retourne
+    if (x < 0 || y < 0 || x >= recup->nblines || y >= recup->sizeline || visited[x][y] || recup->map[x][y] == '1')
+        return;
 
-    if (!tab || size <= 0)
+    // Marquer la case comme visitée
+    visited[x][y] = 1;
+
+    // Explorer les cases adjacentes (haut, bas, gauche, droite)
+    explore_map(recup, x - 1, y, visited); // Haut
+    explore_map(recup, x + 1, y, visited); // Bas
+    explore_map(recup, x, y - 1, visited); // Gauche
+    explore_map(recup, x, y + 1, visited); // Droite
+}
+
+// Fonction principale pour vérifier l'accessibilité
+int is_possible(t_recup *recup)
+{
+    int visited[recup->nblines][recup->sizeline];
+    int i, j;
+
+    // Initialiser la matrice des cases visitées
+    for (i = 0; i < recup->nblines; i++)
     {
-        printf("[ft_dup_tab] Received NULL tab or size <= 0\n");
-        return (NULL);
-    }
-    
-    printf("[ft_dup_tab] Starting duplication of map\n");
-    
-    new_tab = malloc(sizeof(char *) * (size + 1));
-    if (!new_tab)
-    {
-        printf("[ft_dup_tab] Memory allocation failed for new_tab\n");
-        return (NULL);
-    }
-    
-    i = -1;
-    while (++i < size)
-    {
-        new_tab[i] = ft_strdup(tab[i]);
-        if (!new_tab[i])
+        for (j = 0; j < recup->sizeline; j++)
         {
-            printf("[ft_dup_tab] Memory allocation failed for new_tab[%d]\n", i);
-            while (--i >= 0)
-                free(new_tab[i]);
-            free(new_tab);
-            return (NULL);
+            visited[i][j] = 0;
         }
     }
-    new_tab[i] = NULL;
-    
-    printf("[ft_dup_tab] Duplication successful\n");
-    return (new_tab);
-}
 
+    // Explorer la carte à partir de la position de départ
+    explore_map(recup, recup->coord_charact.x, recup->coord_charact.y, visited);
 
-void	back_track(char **map, int y, int x)
-{
-	printf("Error : entree backtrack");
-	map[y][x] = '2';
-	if (map[y + 1][x] != '1' && map[y + 1][x] != '2')
-		back_track(map, y + 1, x);
-	if (map[y - 1][x] != '1' && map[y - 1][x] != '2')
-		back_track(map, y - 1, x);
-	if (map[y][x + 1] != '1' && map[y][x + 1] != '2')
-		back_track(map, y, x + 1);
-	if (map[y][x - 1] != '1' && map[y][x - 1] != '2')
-		back_track(map, y, x - 1);
-}
+    // Vérifier si tous les collectibles sont accessibles
+    for (i = 0; i < recup->nbr_coll; i++)
+    {
+        int x = recup->coord_coll[i].x;
+        int y = recup->coord_coll[i].y;
+        if (!visited[x][y])
+            return 0; // Un collectible n'est pas accessible
+    }
 
-int	check_map(char **map)
-{
-	int		i;
-	int		j;
-	
-	i = -1;
-	while (map[++i])
-	{
-		j = -1;
-		while (map[i][++j])
-		{
-			if (map[i][j] == 'E' || map[i][j] == 'C')
-				return (0);
-		}
-	}
-	return (1);
-}
+    // Vérifier si la sortie est accessible
+    for (i = 0; i < recup->nbr_exit; i++)
+    {
+        int x = recup->coord_exit[i].x;
+        int y = recup->coord_exit[i].y;
+        if (!visited[x][y])
+            return 0; // La sortie n'est pas accessible
+    }
 
-int	is_possible(t_recup *recup)
-{
-	if (!recup->map_copy)
-		ft_error(recup, "Error1\nMemory allocation failed\n");
-	back_track(recup->map_copy, recup->coord_charact.y, recup->coord_charact.x);
-	if (!check_map(recup->map_copy))
-	{
-		ft_free(recup);
-		ft_error(recup, "Error\nMap has unreachable elements\n");
-	}
-	ft_free(recup);
-	return (1);
+    return 1; // Tout est accessible
 }
